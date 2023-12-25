@@ -1,5 +1,15 @@
 # Welcome to the Jme-VFX wiki!
 
-Demos (newest to oldest):
-* [Basic Particles](https://github.com/codex128/Jme-VFX/wiki/Basic-Particles-(11%E2%80%9027%E2%80%902023))
-* [Trailing Geometry](https://github.com/codex128/Jme-VFX/wiki/Trailing-Geometry-(11%E2%80%9025%E2%80%902023))
+This library is under heavy development, so APIs may change, a lot.
+
+Current features:
+* Flexible, but easy-to-use particle system
+* 4 ready-to-use particle meshes
+* Reasonably extensive javadoc
+
+Under development:
+* Integrated VFX editor
+* Better value control system
+
+Future Ideas:
+* Dedicated shader and material editor with live previews to speed up workflows.
