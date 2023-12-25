@@ -71,4 +71,58 @@ The particle will be removed on the next group update.
 
 # Drivers
 
-Iterating over particles to animate them is alright, but the real power of the system emerges with the introduction of ParticleDrivers. Put simply, a ParticleDriver is an object that ParticleGroups use to update themselves and their particles.
+Although you can do everything with this system without them, ParticleDrivers are the real powerhouse of the system. They are responsible for managing the behavior of particles. Think of them as a JME `Control` for particles instead of spatials. You can add a driver to a ParticleGroup like so:
+```java
+group.addDriver(myDriver);
+```
+The particle group will then call appropriate methods in the driver every frame or on specific events.
+
+The ParticleDriver interface has 4 important methods:
+
+1. `updateGroup(group, tpf)` is called once per frame, and is intended to update the ParticleGroup the driver is driving (passed as the `group` argument). Although it is sometimes useful, and necessary, perform operations on contained particles in this method.
+
+2. `updateParticle(particle, tpf)` is called once per frame per particle in the driven group. This is dedicated to managing the behavior of existing particles. Don't attempt to perform operations on the driven group (such as spawning) in this method.
+
+3. `particleAdded(group, particle)` is called whenever a particle is added to the driven group. This is a very important method for spawning particles, which I will get to later.
+
+4. `groupReset(group)` is called when the driven group is *reset*. Resetting is restarting the particle group from the beginning of its "simulation," so drivers should also reset their properties when this occurs.
+
+By implementing the ParticleDriver interface, you can write custom reusable behavior for your particles.
+
+> Important: in JME, the `tpf` argument more or less represents the seconds per frame. Not so here. The ParticleGroup is able to increase or descrease `tpf` in order to make drivers run faster or slower or not run at all.
+
+# Prebuilt Drivers
+
+The library comes with a number of common prebuilt drivers. Most of them can be found as static instances in the `ParticleDriver` class:
+* `ParticleDriver.Position` updates particle position based on linear velocity
+* `ParticleDriver.Rotation` updates particle rotation based on angular velocity
+* `ParticleDriver.Angle` updates particle screen-space angle based on angle speed (note: "rotation" is not the same as "angle")
+* `ParticleDriver.TransformToVolume` transforms newly spawned particles to inside an `EmissionVolume` originating at the world transform of the ParticleGroup.
+* `ParticleDriver.force(vector)` applies a constant force to existing particles throughout their lifetime.
+
+To use any of these drivers, simply add them to a particle group.
+```java
+group.addDriver(ParticleDriver.Position);
+```
+Another useful driver is the `Emitter`, which automatically emits particles at certain time intervals. Emitter is abstract, because it is designed to emit "any type of particle." You can use `Emitter.create()` to create a non-abstract instance of Emitter.
+```java
+Emitter e = Emitter.create();
+group.addDriver(e);
+```
+
+# EmissionVolume
+
+EmissionVolumes are used to spawn particle in a random location within a defined space. ParticleGroup contains an EmissionVolume which can be accessed by drivers (like `ParticleDriver.TransformToVolume`) to correctly position particles when they are spawned. You can set the volume used by a group (and subsequent drivers) like so:
+```java
+group.setVolume(new EmissionPoint());
+```
+Using an EmissionVolume is easy. Pass in a transform, and it returns a position to spawn the particle at. For example, to position a particle at the world transform of a group:
+```java
+Vector3f pos = group.getVolume().getNextPosition(group.getWorldTransform());
+particle.setPosition(pos);
+```
+> **Note**: drivers need not use the EmissionVolume attached to the driven group. They can use their own if they please.
+
+# Use the Javadoc
+
+Javadoc for this system is not lacking. Take some time to read the javadoc for key classes such as ParticleGroup, ParticleData, and ParticleDriver.
