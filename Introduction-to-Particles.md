@@ -104,10 +104,28 @@ To use any of these drivers, simply add them to a particle group.
 ```java
 group.addDriver(ParticleDriver.Position);
 ```
-Another useful driver is the `Emitter`, which automatically emits particles at certain time intervals. Emitter is abstract, because it is designed to emit "any type of particle." You can use `Emitter.create()` to create a non-abstract instance of Emitter.
+
+# Emitter
+
+I promised to reveal an easier way to create particles, and here it is. `Emitter` is a particle driver that emits particles at certain time intervals. At its core, Emitter still uses the same method to create particles as demonstrated above, but Emitter is designed to plug'n'play, which streamlines development a lot.
+
+The Emitter class is abstract, because it supports the emission many different types of particles (see the advanced section), but you can create a non-abstract instance using `Emitter.create()`.
 ```java
 Emitter e = Emitter.create();
 group.addDriver(e);
+```
+> **Important**: an Emitter does not configure the properties of spawned particles, it just spawns them.
+
+# ParticleFactory
+
+To quickly write a ParticleDriver implementation that only messes with newly-spawned particles, use the ParticleFactory class. ParticleFactory "de-abstracts" all ParticleDriver methods except `particleAdded()` so you can quickly and cleanly write something to configure spawned particles.
+```java
+group.addDriver(new ParticleFactory() {
+    @Override
+    public void particleAdded(ParticleGroup group, ParticleData particle) {
+        particle.color.set(ColorRGBA.Red);
+    }
+});
 ```
 
 # EmissionVolume
