@@ -12,7 +12,7 @@ Unlike other particle systems JMonkeyEngine offers, this system does not automat
 ```java
 group.add(new ParticleData());
 ```
-> **Important**: this is the *most primitive* method of creating particles. I will get into better methods later on.
+> **Important**: this is the most basic method of spawning particles in this library. More automated methods exist which you will probably prefer for many applications (such as Emitter, see below).
 
 A particle system that cannot be seen is pretty boring. Let's create a particle geometry that displays all the particles belonging to the particle group.
 ```java
@@ -107,7 +107,7 @@ group.addDriver(ParticleDriver.Position);
 
 # Emitter
 
-I promised to reveal an easier way to create particles, and here it is. `Emitter` is a particle driver that emits particles at certain time intervals. At its core, Emitter still uses the same method to create particles as demonstrated above, but Emitter is designed to plug'n'play, which streamlines development a lot.
+Emitter is a driver that will automatically spawn particles at particular time intervals. It is useful for more traditional particle setups or for quick prototyping.
 
 The Emitter class is abstract, because it supports the emission many different types of particles (see the advanced section), but you can create a non-abstract instance using `Emitter.create()`.
 ```java
@@ -140,7 +140,3 @@ Vector3f pos = group.getVolume().getNextPosition(group.getWorldTransform());
 particle.setPosition(pos);
 ```
 > **Note**: drivers need not use the EmissionVolume attached to the driven group. They can use their own if they please.
-
-# Use the Javadoc
-
-Javadoc for this system is not lacking. Take some time to read the javadoc for key classes such as ParticleGroup, ParticleData, and ParticleDriver.
