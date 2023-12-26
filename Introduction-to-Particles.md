@@ -2,7 +2,7 @@
 
 The first step to creating a particle system is creating a ParticleGroup.
 ```java
-ParticleGroup group = new ParticleGroup(1);
+ParticleGroup<ParticleData> group = new ParticleGroup<>(1);
 ```
 In order to update, the group must be attached to the scene graph.
 ```java
