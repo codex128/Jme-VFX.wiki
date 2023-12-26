@@ -22,4 +22,23 @@ This driver emits particles from particles belonging to a different group. It re
 
 # Value Interface
 
-Most configurable settings within the library use the Value interface to wrap the actual value.
+Most configurable settings within the library use the Value interface to wrap the actual value. This is so that the values can be more easily animated or controlled by outside systems. While this system is already quite powerful, it is under development as it is clunky to work with.
+
+The Value interface contains several useful static methods for creating Value implementations.
+```java
+// creates a standard configurable value
+Value.value(Object)
+// creates an unchangable value
+Value.constant(Object)
+// generates random float between the specified floats
+Value.random(float, float)
+```
+Other implementations include Range, Random, and ValueCurve. Range and ValueCurve change over particle lifetime.
+
+For Value objects that are "uncertain" (like Random), they generate and save their current value when asked to generate, and then save the current value to be returned by `get`.
+
+# Interpolation and Easing
+
+The Interpolator interface linearly interpolates between two objects. So far, there are implementations that interpolate floats, integers, Vector3f, Vector2f, and ColorRGBA. Many Value implementations that return an object within a range ask for an Interpolator.
+
+EasingFunction is already built-in to JME, but we built our own set of public static implementations in the `Ease` class. The job of EasingFunction is not to interpolate between two objects, but is to map a linear range of values between 0 and 1 to a more interesting range between 0 and 1. This is often paired with Interpolator to make interesting transitions between two objects.
