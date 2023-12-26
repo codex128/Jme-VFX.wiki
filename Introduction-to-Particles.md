@@ -127,6 +127,7 @@ group.addDriver(new ParticleFactory() {
     }
 });
 ```
+This is often paired with Emitter. Emitter creates the bare particles, and ParticleFactory configures them.
 
 # EmissionVolume
 
